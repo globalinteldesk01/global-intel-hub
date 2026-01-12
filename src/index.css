@@ -1,0 +1,242 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 47% 6%;
+    --foreground: 210 40% 96%;
+
+    --card: 222 47% 8%;
+    --card-foreground: 210 40% 96%;
+
+    --popover: 222 47% 10%;
+    --popover-foreground: 210 40% 96%;
+
+    --primary: 173 80% 40%;
+    --primary-foreground: 222 47% 6%;
+
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 96%;
+
+    --muted: 217 33% 14%;
+    --muted-foreground: 215 20% 55%;
+
+    --accent: 160 84% 39%;
+    --accent-foreground: 222 47% 6%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217 33% 20%;
+    --input: 217 33% 20%;
+    --ring: 173 80% 40%;
+
+    --radius: 0.5rem;
+
+    /* Custom tokens */
+    --intel-cyan: 173 80% 40%;
+    --intel-emerald: 160 84% 39%;
+    --intel-amber: 38 92% 50%;
+    --intel-red: 0 72% 51%;
+    --intel-purple: 263 70% 50%;
+    
+    --glow-cyan: 0 0 20px hsl(173 80% 40% / 0.4);
+    --glow-emerald: 0 0 20px hsl(160 84% 39% / 0.4);
+    --glow-amber: 0 0 20px hsl(38 92% 50% / 0.4);
+    
+    --gradient-intel: linear-gradient(135deg, hsl(173 80% 40% / 0.2), hsl(160 84% 39% / 0.1));
+    --gradient-dark: linear-gradient(180deg, hsl(222 47% 8%), hsl(222 47% 4%));
+    --gradient-card: linear-gradient(145deg, hsl(222 47% 10%), hsl(222 47% 7%));
+
+    --sidebar-background: 222 47% 7%;
+    --sidebar-foreground: 210 40% 96%;
+    --sidebar-primary: 173 80% 40%;
+    --sidebar-primary-foreground: 222 47% 6%;
+    --sidebar-accent: 217 33% 14%;
+    --sidebar-accent-foreground: 210 40% 96%;
+    --sidebar-border: 217 33% 18%;
+    --sidebar-ring: 173 80% 40%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer components {
+  .intel-card {
+    @apply bg-card border border-border rounded-lg;
+    background: var(--gradient-card);
+    box-shadow: 0 4px 24px -4px hsl(0 0% 0% / 0.5);
+  }
+
+  .intel-glow {
+    box-shadow: var(--glow-cyan);
+  }
+
+  .intel-glow-emerald {
+    box-shadow: var(--glow-emerald);
+  }
+
+  .intel-glow-amber {
+    box-shadow: var(--glow-amber);
+  }
+
+  .grid-pattern {
+    background-image: 
+      linear-gradient(hsl(217 33% 15% / 0.3) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(217 33% 15% / 0.3) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .scanline {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .scanline::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      transparent 50%,
+      hsl(173 80% 40% / 0.02) 50%
+    );
+    background-size: 100% 4px;
+    pointer-events: none;
+  }
+}
+
+@layer utilities {
+  .text-intel-cyan {
+    color: hsl(var(--intel-cyan));
+  }
+
+  .text-intel-emerald {
+    color: hsl(var(--intel-emerald));
+  }
+
+  .text-intel-amber {
+    color: hsl(var(--intel-amber));
+  }
+
+  .text-intel-red {
+    color: hsl(var(--intel-red));
+  }
+
+  .bg-intel-cyan {
+    background-color: hsl(var(--intel-cyan));
+  }
+
+  .border-intel-cyan {
+    border-color: hsl(var(--intel-cyan));
+  }
+}
+
+/* Leaflet customizations */
+.leaflet-container {
+  background: hsl(222 47% 4%) !important;
+  font-family: 'Inter', sans-serif;
+}
+
+.leaflet-tile {
+  filter: brightness(0.6) contrast(1.2) saturate(0.8);
+}
+
+.leaflet-control-zoom {
+  border: none !important;
+  box-shadow: 0 4px 12px hsl(0 0% 0% / 0.4) !important;
+}
+
+.leaflet-control-zoom a {
+  background: hsl(222 47% 10%) !important;
+  color: hsl(210 40% 96%) !important;
+  border: 1px solid hsl(217 33% 20%) !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background: hsl(217 33% 17%) !important;
+}
+
+.leaflet-popup-content-wrapper {
+  background: hsl(222 47% 10%) !important;
+  color: hsl(210 40% 96%) !important;
+  border: 1px solid hsl(217 33% 20%) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 8px 32px hsl(0 0% 0% / 0.5) !important;
+}
+
+.leaflet-popup-tip {
+  background: hsl(222 47% 10%) !important;
+  border: 1px solid hsl(217 33% 20%) !important;
+}
+
+.custom-marker {
+  position: relative;
+}
+
+.custom-marker::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: hsl(173 80% 40% / 0.3);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+@keyframes radar-sweep {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.radar-sweep {
+  animation: radar-sweep 4s linear infinite;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(222 47% 6%);
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(217 33% 25%);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(217 33% 35%);
+}
