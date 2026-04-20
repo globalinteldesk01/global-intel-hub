@@ -1,5 +1,5 @@
 import { Button } from '@/components/ui/button';
-import { Radio, Menu, LogOut, User, Clock, Home } from 'lucide-react';
+import { Radio, Menu, LogOut, User, Clock, Home, Satellite } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useNavigate, useLocation } from 'react-router-dom';
 import {
@@ -83,6 +83,17 @@ export function Header({ onToggleSidebar, showSidebar, onCreateNews, newsItems =
           title="Dashboard"
         >
           <Home className="w-4 h-4" />
+        </Button>
+        <Button 
+          variant={location.pathname === '/live' ? 'secondary' : 'ghost'}
+          size="sm"
+          className="h-8 px-2 gap-1.5 relative"
+          onClick={() => navigate('/live')}
+          title="Live Intel Monitor"
+        >
+          <Satellite className="w-4 h-4" />
+          <span className="text-[11px] font-semibold">LIVE</span>
+          <span className="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
         </Button>
         <Button 
           variant={location.pathname === '/timeline' ? 'secondary' : 'ghost'}

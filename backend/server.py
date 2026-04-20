@@ -2,6 +2,7 @@ from fastapi import FastAPI, APIRouter
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
+import asyncio
 import os
 import logging
 from pathlib import Path
@@ -52,6 +53,14 @@ async def get_status_checks():
     status_checks = await db.status_checks.find().to_list(1000)
     return [StatusCheck(**status_check) for status_check in status_checks]
 
+
+# --- Intel monitor module ---
+from intel.routes import build_router as build_intel_router  # noqa: E402
+from intel import store as intel_store  # noqa: E402
+from intel import scheduler as intel_scheduler  # noqa: E402
+
+api_router.include_router(build_intel_router(db))
+
 # Include the router in the main app
 app.include_router(api_router)
 
@@ -70,6 +79,30 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
+
+_worker_task: asyncio.Task | None = None
+
+
+@app.on_event("startup")
+async def startup_event():
+    global _worker_task
+    try:
+        await intel_store.ensure_indexes(db)
+        logger.info("intel: indexes ensured")
+    except Exception as e:
+        logger.exception(f"intel index error: {e}")
+    # Start background worker
+    try:
+        loop = asyncio.get_event_loop()
+        _worker_task = loop.create_task(intel_scheduler.worker_loop(db))
+        logger.info("intel: worker started")
+    except Exception as e:
+        logger.exception(f"intel worker start error: {e}")
+
+
 @app.on_event("shutdown")
 async def shutdown_db_client():
+    global _worker_task
+    if _worker_task and not _worker_task.done():
+        _worker_task.cancel()
     client.close()
